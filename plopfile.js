@@ -20,6 +20,10 @@ export default function (plop) {
     return text.toUpperCase().replace(/\s+/g, '').replace(/[^A-Z]/g, '_');
   });
 
+  plop.setHelper('eq', function (a, b) {
+    return a === b;
+  });
+
   const prompts = [
     {
       type: 'input',

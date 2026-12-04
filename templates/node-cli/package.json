@@ -15,6 +15,12 @@
     "{{project_id}}": "./bin/{{project_id}}.js"
   },
   "preferGlobal": true,
+  "files": [
+    "bin/",
+    "conf/",
+    "lib/",
+    "CHANGELOG.md"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/{{github_id}}/{{github_repo}}.git"

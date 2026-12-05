@@ -29,9 +29,10 @@ class Message {
 
   /**
    * Reverse the message text.
+   * Spreading the text splits it by Unicode code point, keeping surrogate pairs (e.g. emoji) intact.
    */
   reverse() {
-    this.text = this.text.split('').reverse().join('');
+    this.text = [...this.text].reverse().join('');
   }
 
   /**

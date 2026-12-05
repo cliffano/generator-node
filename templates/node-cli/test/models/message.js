@@ -22,6 +22,12 @@ describe('models - Message', function() {
     assert.equals(message.getText(), 'dlroW olleH');
   });
 
+  it('should reverse text containing emoji without splitting surrogate pairs', function () {
+    const message = new Message('Hi 😀!');
+    message.reverse();
+    assert.equals(message.getText(), '!😀 iH');
+  });
+
   it('should convert text to upper case', function () {
     const message = new Message('Hello World');
     message.upper();

@@ -422,6 +422,7 @@ Applies to: `test/**/*.js`, `test-integration/**/*.js`
 ```text
 test/
   module1.js          # Tests for lib/module1.js
+  module1-fuzz.js     # Property-based tests (fast-check) for lib/module1.js
   module2.js          # Tests for lib/module2.js
   util.js             # Tests for lib/util.js
 
@@ -676,6 +677,86 @@ describe("mymodule - methodname", function () {
   });
 });
 ```
+
+### Property-Based Testing (fast-check)
+
+Every project must have at least one property-based test using [fast-check](https://fast-check.dev/).
+
+A property test states a rule that must hold for every input. fast-check then generates hundreds of inputs, including edge cases such as empty strings, unusual Unicode, and extreme numbers. When a property fails, fast-check shrinks the input down to the smallest reproducible counterexample.
+
+Property-based tests also satisfy the [OpenSSF Scorecard Fuzzing check](https://github.com/ossf/scorecard/blob/main/docs/checks.md#fuzzing), which detects a static import of `fast-check` in a `.js` file.
+
+#### Requirements
+
+- Add `fast-check` to `devDependencies`
+- Put property tests in `test/<module>-fuzz.js`, alongside the example-based tests in `test/<module>.js`
+- Use a static import: `import fc from "fast-check";`. Scorecard does not detect a dynamic `import()`, or files with `.mjs` or `.cjs` extensions.
+- Treat property tests as unit tests: no filesystem or network calls
+
+#### What to Assert
+
+Write a property wherever a function accepts broad input and its rule can be stated in one sentence:
+
+| Property type   | Rule                                                                                                  | Example                                                                                 |
+| --------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Round-trip      | Undoing an operation returns the original input                                                       | `parse(serialise(x))` deep-equals `x`; reversing text twice returns the original        |
+| Invariant       | A characteristic of the output is always preserved                                                    | Sorting keeps the length and the elements; output is always well-formed Unicode         |
+| Idempotence     | Applying an operation twice gives the same result as applying it once                                 | `normalise(normalise(x))` equals `normalise(x)`                                         |
+| Robustness      | Any input either succeeds or fails in a controlled way, never crashing, hanging, or giving bad output | A config parser returns a result or passes an `Error` to the callback for any string    |
+| Reference model | An optimised implementation agrees with a simple, obviously correct one                               | A custom lookup agrees with `Array.prototype.includes`                                  |
+
+Prioritise robustness properties for code that handles untrusted input, such as configuration files, CLI arguments, and HTTP payloads.
+
+#### What Not to Assert
+
+- Orchestration and I/O, such as CLI wiring, file loading, and network calls. Beyond the mocks, there is no meaningful rule to check.
+- Tautologies that re-implement the function under test, such as asserting that `upper(x)` equals `x.toUpperCase()`
+- Specific input and output cases. Use example-based tests for these.
+
+Property tests complement example-based tests rather than replacing them. Expect a handful per project, not one per function.
+
+#### Property Test Example
+
+```js
+"use strict";
+import fc from "fast-check";
+import referee from "@sinonjs/referee";
+import Message from "../../lib/models/message.js";
+
+describe("message - reverse", function () {
+  it("should return the original text when reversed twice", function () {
+    fc.assert(
+      fc.property(fc.string(), function (text) {
+        const message = new Message(text);
+        message.reverse();
+        message.reverse();
+        referee.assert.equals(message.getText(), text);
+      })
+    );
+  });
+
+  it("should produce well-formed unicode when text contains any grapheme", function () {
+    fc.assert(
+      fc.property(fc.string({ unit: "grapheme" }), function (text) {
+        const message = new Message(text);
+        message.reverse();
+        referee.assert.isTrue(message.getText().isWellFormed());
+      })
+    );
+  });
+});
+```
+
+#### Reproducing Failures
+
+When a property fails, fast-check reports the counterexample along with a `seed` and `path`. Use them to replay the exact failure while debugging:
+
+```js
+fc.assert(property, { seed: 1234567890, path: "0:1:2" });
+```
+
+- Remove the `seed` and `path` once the bug is fixed. Committed tests should keep generating fresh inputs.
+- Keep the default number of runs (100). If a property is slow, lower `numRuns` instead of deleting the test.
 
 ### Coverage
 

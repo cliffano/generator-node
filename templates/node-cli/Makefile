@@ -4,7 +4,7 @@
 ################################################################
 
 # Suntory info
-SUNTORY_VERSION = 1.13.0
+SUNTORY_VERSION = 1.14.0
 
 UPDATE_GH_ID = cliffano
 UPDATE_MAKEFILE = suntory
@@ -43,7 +43,7 @@ stage:
 
 # Remove all temporary (staged, generated, cached) files
 clean:
-	npm exec --no -- bob clean
+	rm -rf .bob/
 
 ################################################################
 # Dependencies targets
@@ -62,7 +62,7 @@ deps-upgrade:
 	npm exec --no -- bob updep
 
 rmdeps:
-	npm exec --no -- bob rmdep
+	rm -rf node_modules/
 
 ################################################################
 # Formatting targets

@@ -49,6 +49,12 @@ Generate node.js library partial snippets:
 make generate-node-lib-partials
 ```
 
+A newly generated project has no `package-lock.json` yet, while its `make deps` target installs dependencies via `npm ci`, which requires one. Create it once in the generated project, then commit it:
+
+```shell
+npm install
+```
+
 All components will prompt you the following inputs:
 
 | Prompt | Description |

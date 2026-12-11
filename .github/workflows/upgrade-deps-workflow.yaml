@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
-      - run: npm install -g bob@5.3.0
-      - run: bob updep
+      - run: npm ci
+      - run: npm exec --no -- bob updep
       - uses: cliffano/command-docker-action@194294ed087cfba252256c91601c85cb43c9db45 # v2.1.0
         with:
           image: cliffano/studio:4.1.1

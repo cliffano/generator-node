@@ -10,5 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Initial version
 
+### Changed
+- Install dependencies via npm ci in Makefile deps target and workflows, instead of npm install
+- Run Bob 5.4.0 as a pinned devDependency via npm exec, instead of a global installation
+- Fix Makefile PATH to include node_modules/.bin
+
 ### Fixed
 - Skip GitHub Pages publishing in generated CI workflows on pull_request events, since secrets aren't available to fork PRs

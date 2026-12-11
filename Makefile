@@ -7,7 +7,7 @@ stage:
 	mkdir -p stage/
 
 deps:
-	npm install .
+	npm ci
 
 ########################################
 # Utility targets
@@ -53,7 +53,7 @@ generate-node-cli-with-config: clean-node-cli
 
 test-node-cli: clean-node-cli
 	make generate-node-cli-with-config GENERATOR_CONFIG=examples/suntory-node-cli.yml
-	cd stage/node-cli/ && make deps ci && \
+	cd stage/node-cli/ && npm install --package-lock-only && make deps ci && \
 	  cd examples/ && ./nodecli-cli.sh
 
 ########################################
@@ -107,7 +107,7 @@ generate-node-lib-with-config: clean-node-lib
 
 test-node-lib: clean-node-lib
 	make generate-node-lib-with-config GENERATOR_CONFIG=examples/suntory-node-lib.yml
-	cd stage/node-lib/ && make deps ci && \
+	cd stage/node-lib/ && npm install --package-lock-only && make deps ci && \
 	  cd examples/
 
 ########################################

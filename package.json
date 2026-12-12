@@ -4,7 +4,7 @@
   "type": "module",
   "description": "",
   "devDependencies": {
-    "bob": "5.4.0",
+    "bob": "5.5.1",
     "plop": "4.0.5"
   }
 }

@@ -1,6 +1,6 @@
 Build reports:
 
-* [Code complexity report](https://{{github_id}}.github.io/{{github_repo}}/complexity/plato/index.html)
+* [Code complexity report](https://{{github_id}}.github.io/{{github_repo}}/complexity/eslint.txt)
 * [Unit tests report](https://{{github_id}}.github.io/{{github_repo}}/test/mocha.txt)
 * [Test coverage report](https://{{github_id}}.github.io/{{github_repo}}/coverage/c8/index.html)
 * [Integration tests report](https://{{github_id}}.github.io/{{github_repo}}/test-integration/mocha.txt)

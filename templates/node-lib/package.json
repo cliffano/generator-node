@@ -31,7 +31,7 @@
     "yaml-js": "^0.3.1"
   },
   "devDependencies": {
-    "bob": "5.5.1",
+    "bob": "6.0.0",
     "esmock": "^2.7.3",
     "fast-check": "^4.11.0",
     "@sinonjs/referee": "^11.0.1",

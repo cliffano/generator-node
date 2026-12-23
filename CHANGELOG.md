@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Initial version
+- Add pkjutil as dev dependency for Suntory deps-override target
 
 ### Changed
 - Install dependencies via npm ci in Makefile deps target and workflows, instead of npm install

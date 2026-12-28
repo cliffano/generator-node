@@ -904,7 +904,7 @@ This repository defines the following workflows under `.github/workflows/`:
 
 - **Release Patch** (`release-patch-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Creates a patch release via `cliffano/release-action` (`release_type: patch`).
 
-- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies and refreshes `package-lock.json` using `bob updep build`, commits dependency updates, and pushes changes back to the current branch.
+- **Upgrade Deps** (`upgrade-deps-workflow.yaml`): Trigger: Manual `workflow_dispatch`. Purpose: Upgrades dependencies and refreshes `package-lock.json` using `bob updep`, installs them using `make deps`, then builds using `bob build` in a separate run so that the build uses the upgraded Bob, commits dependency updates, and pushes changes back to the current branch.
 
 ### Required Status Check
 
